@@ -15,163 +15,199 @@ export function HeroSection({
   titre = "Référente Digitale",
   phraseAccroche = "Votre guide vers le numérique",
   presentationCourte = "Spécialisée dans l'accompagnement aux outils numériques et la transformation digitale. Je vous aide à comprendre, adopter et maîtriser les technologies qui font avancer votre organisation.",
-  photoUrl = "/images/soukeyna-hero.jpg",
+  photoUrl = "/images/soukeyna-hero.png",
 }: HeroSectionProps) {
+  const parts = nom.trim().split(/\s+/);
+  const firstName = parts[0] ?? "Soukeyna";
+  const lastName = parts.slice(1).join(" ") || "Dabo";
+
   return (
     <section
       id="accueil"
-      className="relative overflow-hidden bg-white px-5 pt-8 pb-14 sm:px-8 md:pt-10 md:pb-20 lg:px-12 lg:pt-12 lg:pb-24"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-[#FCE8F0]/55 to-white px-5 pt-6 pb-12 sm:px-8 lg:px-12 lg:pt-8 lg:pb-0"
       aria-label="Présentation"
     >
-      {/* Halos décoratifs rose poudré */}
+      {/* Halo rose poudré subtil derrière le portrait */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -right-32 h-[520px] w-[520px] rounded-full bg-[#FCE8F0] opacity-60 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#FCE8F0] opacity-40 blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 -z-0 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FCE8F0] opacity-70 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl">
-        {/* Disposition 2 colonnes : texte gauche, photo droite */}
-        <div className="flex flex-col-reverse items-start gap-10 lg:flex-row lg:items-center lg:gap-16">
-
-          {/* Colonne texte */}
-          <div className="flex-1">
-            {/* Titre professionnel */}
-            <p className="animate-soft-fade-up mb-3 text-xs font-semibold tracking-[0.14em] text-[#B83F75] uppercase"
-               style={{ animationDelay: "60ms" }}>
-              {titre}
-            </p>
-
-            {/* H1 : nom */}
-            <h1
-              className="animate-soft-fade-up mb-5 font-heading text-5xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl lg:text-7xl"
-              style={{ animationDelay: "100ms" }}
+        {/* === VERSION MOBILE & TABLETTE (< lg) === */}
+        <div className="flex flex-col items-center text-center lg:hidden">
+          <div className="relative mb-6 flex items-center justify-center">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 360 360"
+              className="pointer-events-none absolute size-[300px] sm:size-[350px]"
             >
-              {nom.split(" ").map((word, i) => (
-                <span
-                  key={i}
-                  className={i === 1 ? "text-primary italic" : undefined}
-                >
-                  {word}
-                  {i < nom.split(" ").length - 1 ? " " : ""}
-                </span>
-              ))}
-            </h1>
-
-            {/* Phrase d'accroche */}
-            <p
-              className="animate-soft-fade-up mb-4 text-xl font-medium text-foreground sm:text-2xl"
-              style={{ animationDelay: "140ms" }}
-            >
-              {phraseAccroche}
-            </p>
-
-            {/* Présentation courte */}
-            <p
-              className="animate-soft-fade-up mb-10 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
-              style={{ animationDelay: "180ms" }}
-            >
-              {presentationCourte}
-            </p>
-
-            {/* CTAs */}
-            <div
-              className="animate-soft-fade-up flex flex-wrap items-center gap-4"
-              style={{ animationDelay: "220ms" }}
-            >
-              <Link
-                href="#a-propos"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-[15px] font-semibold text-white shadow-[0_6px_20px_rgba(217,108,157,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B83F75] hover:shadow-[0_10px_24px_rgba(184,63,117,0.26)]"
-              >
-                Découvrir mon profil
-                <ArrowRight className="size-4" strokeWidth={1.75} />
-              </Link>
-
-              <Link
-                href="#contact"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-[#D96C9D] bg-white px-7 text-[15px] font-semibold text-[#B83F75] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FCE8F0]"
-              >
-                <Mail className="size-4" strokeWidth={1.75} />
-                Me contacter
-              </Link>
+              <circle
+                cx="180"
+                cy="180"
+                r="150"
+                fill="none"
+                stroke="#D96C9D"
+                strokeOpacity="0.45"
+                strokeWidth="12"
+                strokeDasharray="4 9"
+              />
+            </svg>
+            <div className="relative z-10 h-[310px] w-[240px] sm:h-[360px] sm:w-[270px]">
+              {photoUrl ? (
+                <Image
+                  src={photoUrl}
+                  alt={`Portrait de ${nom}`}
+                  fill
+                  className="object-contain object-bottom"
+                  priority
+                  sizes="(max-width: 640px) 240px, 270px"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center">
+                  <User className="size-16 text-[#D96C9D]" strokeWidth={1.25} />
+                </div>
+              )}
             </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-12 bg-gradient-to-t from-white to-transparent"
+            />
           </div>
 
-          {/* Colonne photo */}
-          <div
-            className="animate-soft-fade-up w-full max-w-xs shrink-0 self-center lg:max-w-sm xl:max-w-md"
-            style={{ animationDelay: "80ms" }}
-          >
-            <div className="relative">
-              {/* Cadre décoratif décalé */}
-              <div
-                aria-hidden="true"
-                className="absolute -top-3 -right-3 h-full w-full rounded-3xl border-2 border-[#FCE8F0]"
-              />
-              {/* Halo derrière la photo */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#FCE8F0] to-[#F8F5F7]"
-              />
-
-              {/* Photo ou placeholder */}
-              <div className="relative overflow-hidden rounded-3xl border border-[#F2D9E4] bg-[#FCE8F0] shadow-[0_20px_60px_rgba(48,38,48,0.08)]">
-                {photoUrl ? (
-                  <Image
-                    src={photoUrl}
-                    alt={`Photo professionnelle de ${nom}`}
-                    width={480}
-                    height={560}
-                    className="aspect-[4/5] w-full object-cover object-top"
-                    priority
-                    sizes="(max-width: 768px) 90vw, (max-width: 1024px) 40vw, 440px"
-                  />
-                ) : (
-                  /* Placeholder élégant en attente de la photo */
-                  <div className="flex aspect-[4/5] flex-col items-center justify-center gap-4 p-8 text-center">
-                    <div className="flex size-20 items-center justify-center rounded-full bg-white shadow-[0_4px_16px_rgba(217,108,157,0.14)]">
-                      <User className="size-9 text-[#D96C9D]" strokeWidth={1.25} />
-                    </div>
-                    <div>
-                      <p className="font-heading text-lg font-semibold text-foreground">
-                        {nom}
-                      </p>
-                      <p className="mt-1 text-sm text-[#B83F75]">{titre}</p>
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      Photo professionnelle à ajouter
-                      <br />
-                      depuis l&apos;espace Admin
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* Badge flottant : titre professionnel */}
-              <div className="absolute -bottom-4 left-6 flex items-center gap-2 rounded-2xl border border-[#F2D9E4] bg-white px-4 py-2.5 shadow-[0_8px_24px_rgba(48,38,48,0.08)]">
-                <div className="size-2.5 rounded-full bg-primary" />
-                <span className="text-xs font-semibold text-foreground">
-                  {titre}
-                </span>
-              </div>
-            </div>
+          <p className="mb-2 text-xs font-semibold tracking-[0.14em] text-[#B83F75] uppercase">
+            {titre}
+          </p>
+          <h1 className="mb-3 font-heading text-4xl font-semibold tracking-tight text-foreground uppercase sm:text-5xl">
+            {firstName}{" "}
+            <span className="text-[#D96C9D] italic">{lastName}</span>
+          </h1>
+          <p className="mb-3 text-lg font-medium text-foreground">
+            {phraseAccroche}
+          </p>
+          <p className="mb-7 max-w-md text-sm leading-relaxed text-muted-foreground">
+            {presentationCourte}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="#a-propos"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(217,108,157,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B83F75]"
+            >
+              Découvrir mon profil
+              <ArrowRight className="size-4" strokeWidth={1.75} />
+            </Link>
+            <Link
+              href="#contact"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-[#D96C9D] bg-white px-6 text-sm font-semibold text-[#B83F75] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FCE8F0]"
+            >
+              <Mail className="size-4" strokeWidth={1.75} />
+              Me contacter
+            </Link>
           </div>
         </div>
 
-        {/* Indicateur de scroll */}
-        <div
-          className="animate-soft-fade-up mt-16 hidden items-center gap-3 lg:flex"
-          style={{ animationDelay: "300ms" }}
-          aria-hidden="true"
-        >
-          <div className="h-px flex-1 bg-[#F2D9E4]" />
-          <span className="text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
-            Découvrir
-          </span>
-          <div className="h-px flex-1 bg-[#F2D9E4]" />
+        {/* === VERSION DESKTOP ÉDITORIALE (lg+) === */}
+        <div className="relative hidden min-h-[600px] grid-cols-12 items-end lg:grid xl:min-h-[650px]">
+          {/* Anneau circulaire pointillé centré derrière le portrait */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-4 left-1/2 z-0 -translate-x-1/2"
+          >
+            <svg
+              viewBox="0 0 460 460"
+              className="size-[430px] xl:size-[470px]"
+            >
+              <circle
+                cx="230"
+                cy="230"
+                r="204"
+                fill="none"
+                stroke="#D96C9D"
+                strokeOpacity="0.38"
+                strokeWidth="16"
+                strokeDasharray="4 10"
+              />
+            </svg>
+          </div>
+
+          {/* Portrait détouré centré sans arrière-plan */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center">
+            <div className="relative h-[570px] w-[390px] xl:h-[620px] xl:w-[430px]">
+              {photoUrl ? (
+                <Image
+                  src={photoUrl}
+                  alt={`Portrait de ${nom}`}
+                  fill
+                  className="object-contain object-bottom drop-shadow-[0_14px_30px_rgba(48,38,48,0.10)]"
+                  priority
+                  sizes="430px"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center">
+                  <User className="size-20 text-[#D96C9D]" strokeWidth={1.25} />
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Fondu doux blanc en bas du portrait */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-white via-white/75 to-transparent"
+          />
+
+          {/* Colonne gauche : Prénom, Titre, Accroche, Présentation & CTAs */}
+          <div className="animate-soft-fade-up relative z-30 col-span-6 flex flex-col justify-between self-stretch pt-24 pb-12 xl:col-span-5">
+            <div>
+              <h1 className="font-heading text-6xl leading-[0.95] font-semibold tracking-tight text-foreground uppercase xl:text-7xl">
+                {firstName}
+              </h1>
+              <p className="mt-3 text-lg font-semibold tracking-[0.06em] text-[#B83F75] uppercase">
+                {titre}
+              </p>
+              <p className="mt-1.5 text-base font-medium text-foreground">
+                {phraseAccroche}
+              </p>
+            </div>
+
+            <div className="mt-12 max-w-sm">
+              <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+                {presentationCourte}
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="#a-propos"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(217,108,157,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B83F75]"
+                >
+                  Découvrir mon profil
+                  <ArrowRight className="size-4" strokeWidth={1.75} />
+                </Link>
+                <Link
+                  href="#contact"
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-[#D96C9D] bg-white px-6 text-sm font-semibold text-[#B83F75] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FCE8F0]"
+                >
+                  <Mail className="size-4" strokeWidth={1.75} />
+                  Me contacter
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Espace central réservé au portrait */}
+          <div className="col-span-2 xl:col-span-3" aria-hidden="true" />
+
+          {/* Bas droite : Nom de famille éditorial */}
+          <div
+            className="animate-soft-fade-up relative z-30 col-span-4 pb-10 text-right"
+            style={{ animationDelay: "100ms" }}
+          >
+            <p
+              aria-hidden="true"
+              className="font-heading text-6xl leading-[0.95] font-semibold tracking-tight text-[#D96C9D] italic uppercase drop-shadow-[0_2px_12px_rgba(255,255,255,0.9)] xl:text-8xl"
+            >
+              {lastName}
+            </p>
+          </div>
         </div>
       </div>
     </section>
