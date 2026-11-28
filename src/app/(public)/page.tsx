@@ -61,7 +61,6 @@ async function PortfolioHomeContent() {
         nom={profil.nom}
         titre={profil.titre_professionnel}
         phraseAccroche={profil.phrase_accroche ?? undefined}
-        presentationCourte={profil.presentation_courte ?? undefined}
         photoUrl={profil.photo_url ?? undefined}
       />
       <AboutSection

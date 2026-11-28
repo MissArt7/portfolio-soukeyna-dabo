@@ -6,7 +6,6 @@ interface HeroSectionProps {
   nom?: string;
   titre?: string;
   phraseAccroche?: string;
-  presentationCourte?: string;
   photoUrl?: string | null;
 }
 
@@ -14,7 +13,6 @@ export function HeroSection({
   nom = "Soukeyna Dabo",
   titre = "Référente Digitale",
   phraseAccroche = "Votre guide vers le numérique",
-  presentationCourte = "Spécialisée dans l'accompagnement aux outils numériques et la transformation digitale. Je vous aide à comprendre, adopter et maîtriser les technologies qui font avancer votre organisation.",
   photoUrl = "/images/soukeyna-hero.png",
 }: HeroSectionProps) {
   const parts = nom.trim().split(/\s+/);
@@ -40,7 +38,7 @@ export function HeroSection({
             <svg
               aria-hidden="true"
               viewBox="0 0 360 360"
-              className="pointer-events-none absolute size-[300px] sm:size-[350px]"
+              className="pointer-events-none absolute size-[300px] motion-safe:animate-[spin_40s_linear_infinite] sm:size-[350px]"
             >
               <circle
                 cx="180"
@@ -82,11 +80,8 @@ export function HeroSection({
             {firstName}{" "}
             <span className="text-[#D96C9D] italic">{lastName}</span>
           </h1>
-          <p className="mb-3 text-lg font-medium text-foreground">
+          <p className="mb-7 text-lg font-medium text-foreground">
             {phraseAccroche}
-          </p>
-          <p className="mb-7 max-w-md text-sm leading-relaxed text-muted-foreground">
-            {presentationCourte}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -115,7 +110,7 @@ export function HeroSection({
           >
             <svg
               viewBox="0 0 460 460"
-              className="size-[430px] xl:size-[470px]"
+              className="size-[430px] motion-safe:animate-[spin_40s_linear_infinite] xl:size-[470px]"
             >
               <circle
                 cx="230"
@@ -171,9 +166,6 @@ export function HeroSection({
             </div>
 
             <div className="mt-12 max-w-sm">
-              <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-                {presentationCourte}
-              </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="#a-propos"
