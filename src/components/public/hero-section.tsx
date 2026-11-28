@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mail, Sparkles, User } from "lucide-react";
+import { ArrowRight, Mail, User } from "lucide-react";
 
 interface HeroSectionProps {
   nom?: string;
@@ -20,7 +20,7 @@ export function HeroSection({
   return (
     <section
       id="accueil"
-      className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 md:py-24 lg:px-12 lg:py-28"
+      className="relative overflow-hidden bg-white px-5 pt-8 pb-14 sm:px-8 md:pt-10 md:pb-20 lg:px-12 lg:pt-12 lg:pb-24"
       aria-label="Présentation"
     >
       {/* Halos décoratifs rose poudré */}
@@ -34,12 +34,6 @@ export function HeroSection({
       />
 
       <div className="relative mx-auto max-w-6xl">
-        {/* Sur-titre éditorial */}
-        <div className="animate-soft-fade-up mb-10 inline-flex items-center gap-2 rounded-full bg-[#FCE8F0] px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#B83F75] uppercase">
-          <Sparkles className="size-3.5" strokeWidth={1.75} />
-          Portfolio professionnel
-        </div>
-
         {/* Disposition 2 colonnes : texte gauche, photo droite */}
         <div className="flex flex-col-reverse items-start gap-10 lg:flex-row lg:items-center lg:gap-16">
 
