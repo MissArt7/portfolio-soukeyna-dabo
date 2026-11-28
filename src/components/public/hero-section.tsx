@@ -188,14 +188,14 @@ export function HeroSection({
           {/* Espace central réservé au portrait */}
           <div className="col-span-2 xl:col-span-3" aria-hidden="true" />
 
-          {/* Bas droite : Nom de famille éditorial */}
+          {/* Droite : Nom de famille aligné horizontalement avec le prénom */}
           <div
-            className="animate-soft-fade-up relative z-30 col-span-4 pb-10 text-right"
+            className="animate-soft-fade-up relative z-30 col-span-4 self-stretch pt-24 pb-12 text-right"
             style={{ animationDelay: "100ms" }}
           >
             <p
               aria-hidden="true"
-              className="font-heading text-6xl leading-[0.95] font-semibold tracking-tight text-[#D96C9D] italic uppercase drop-shadow-[0_2px_12px_rgba(255,255,255,0.9)] xl:text-8xl"
+              className="font-heading text-6xl leading-[0.95] font-semibold tracking-tight text-[#D96C9D] italic uppercase drop-shadow-[0_2px_12px_rgba(255,255,255,0.9)] xl:text-7xl"
             >
               {lastName}
             </p>
