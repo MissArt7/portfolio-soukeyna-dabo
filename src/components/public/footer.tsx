@@ -50,7 +50,7 @@ export function Footer({
 
         {/* Répertoire de navigation — style index avec points de suite */}
         <nav aria-label="Navigation pied de page" className="mb-12">
-          <div className="grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="grid grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1">
             {NAV_SECTIONS.map(({ index, label, href }) => (
               <Link
                 key={href}
