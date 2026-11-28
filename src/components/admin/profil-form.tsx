@@ -14,10 +14,11 @@ import {
 } from "lucide-react";
 import {
   updateProfilAction,
-  uploadProfilMediaAction,
+  saveProfilMediaUrlAction,
   removeProfilMediaAction,
   type AdminActionState,
 } from "@/actions/profil";
+import { uploadAdminFileFromBrowser } from "@/lib/supabase/client-upload";
 import type { Profil } from "@/types/database";
 
 const INITIAL_STATE: AdminActionState = { status: "idle" };
@@ -60,16 +61,54 @@ function MediaUploadCard({
   accept: string;
   isPdf?: boolean;
 }) {
-  const [state, formAction, isPending] = useActionState(
-    uploadProfilMediaAction,
-    INITIAL_STATE
-  );
+  const [state, setState] = useState<AdminActionState>(INITIAL_STATE);
+  const [isPending, setIsPending] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [isRemoving, startRemove] = useTransition();
 
+  const handleUploadSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fileInput = form.elements.namedItem("file") as HTMLInputElement | null;
+    const file = fileInput?.files?.[0];
+
+    if (!file) {
+      setState({ status: "error", message: "Veuillez sélectionner un fichier." });
+      return;
+    }
+
+    setIsPending(true);
+    setState({ status: "idle" });
+
+    try {
+      const upload = await uploadAdminFileFromBrowser(file, {
+        bucket: isPdf ? "portfolio-documents" : "portfolio-media",
+        folder: isPdf ? "cv" : "profil",
+        kind: isPdf ? "pdf" : "image",
+      });
+
+      if (upload.error || !upload.url) {
+        setState({
+          status: "error",
+          message: upload.error ?? "Échec du téléversement.",
+        });
+        return;
+      }
+
+      const result = await saveProfilMediaUrlAction(field, upload.url);
+      setState(result);
+      if (result.status === "success") {
+        form.reset();
+      }
+    } finally {
+      setIsPending(false);
+    }
+  };
+
   const handleRemove = () => {
     startRemove(async () => {
-      await removeProfilMediaAction(field);
+      const res = await removeProfilMediaAction(field);
+      setState(res);
       setConfirmRemove(false);
     });
   };
@@ -155,8 +194,7 @@ function MediaUploadCard({
         )}
       </div>
 
-      <form action={formAction} className="space-y-3">
-        <input type="hidden" name="field" value={field} />
+      <form onSubmit={handleUploadSubmit} className="space-y-3">
         <input
           type="file"
           name="file"

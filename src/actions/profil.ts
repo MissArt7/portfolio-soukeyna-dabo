@@ -164,3 +164,42 @@ export async function removeProfilMediaAction(
 
   return { status: "success", message: "Élément retiré du profil." };
 }
+
+export async function saveProfilMediaUrlAction(
+  field: "photo_url" | "photo_apropos_url" | "cv_url",
+  url: string
+): Promise<AdminActionState> {
+  await requireAdmin();
+
+  if (!isSupabaseConfigured()) {
+    return { status: "error", message: "Supabase n'est pas encore configuré." };
+  }
+
+  if (!url.startsWith("https://")) {
+    return { status: "error", message: "URL de fichier invalide." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("profil")
+    .update({ [field]: url })
+    .eq("singleton_key", true);
+
+  if (error) {
+    return {
+      status: "error",
+      message: "Échec de la mise à jour du profil dans Supabase.",
+    };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/admin/profil");
+
+  return {
+    status: "success",
+    message:
+      field === "cv_url"
+        ? "CV PDF mis à jour avec succès."
+        : "Photo mise à jour avec succès.",
+  };
+}
