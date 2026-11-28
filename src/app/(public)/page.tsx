@@ -73,11 +73,7 @@ async function PortfolioHomeContent() {
       />
       <SkillsSection
         competences={
-          supabaseConfigure && data.competences.length > 0
-            ? data.competences
-            : supabaseConfigure
-              ? []
-              : undefined
+          data.competences.length > 0 ? data.competences : undefined
         }
       />
       <ExperiencesSection

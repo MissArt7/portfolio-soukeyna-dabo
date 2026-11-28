@@ -1,4 +1,4 @@
-import { CheckCircle2, Layers } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import type { Competence, CategorieCompetence } from "@/types/database";
 
 interface SkillsSectionProps {
@@ -22,7 +22,8 @@ const CATEGORIES_CONFIG: Record<
   competences_professionnelles: {
     index: "03",
     label: "Compétences professionnelles",
-    description: "Gestion de projets, accompagnement, organisation et communication.",
+    description:
+      "Gestion de projets, accompagnement, organisation et communication.",
   },
   competences_techniques: {
     index: "04",
@@ -31,28 +32,203 @@ const CATEGORIES_CONFIG: Record<
   },
 };
 
-// Données placeholder en attendant Supabase (aucune compétence inventée : toutes marquées non validées)
-const PLACEHOLDER_COMPETENCES: Competence[] = [
-  // Outils numériques
-  { id: "1", nom: "Bureautique", categorie: "outils_numeriques", description: null, niveau: null, est_validee: false, ordre: 0, est_publie: true, created_at: "", updated_at: "" },
-  { id: "2", nom: "Outils collaboratifs", categorie: "outils_numeriques", description: null, niveau: null, est_validee: false, ordre: 1, est_publie: true, created_at: "", updated_at: "" },
-  { id: "3", nom: "Intelligence artificielle", categorie: "outils_numeriques", description: null, niveau: null, est_validee: false, ordre: 2, est_publie: true, created_at: "", updated_at: "" },
-  { id: "4", nom: "Gestion des contenus numériques", categorie: "outils_numeriques", description: null, niveau: null, est_validee: false, ordre: 3, est_publie: true, created_at: "", updated_at: "" },
-  // Compétences digitales
-  { id: "5", nom: "Communication digitale", categorie: "competences_digitales", description: null, niveau: null, est_validee: false, ordre: 0, est_publie: true, created_at: "", updated_at: "" },
-  { id: "6", nom: "Création de contenus", categorie: "competences_digitales", description: null, niveau: null, est_validee: false, ordre: 1, est_publie: true, created_at: "", updated_at: "" },
-  { id: "7", nom: "Outils de création graphique", categorie: "competences_digitales", description: null, niveau: null, est_validee: false, ordre: 2, est_publie: true, created_at: "", updated_at: "" },
-  { id: "8", nom: "Culture numérique", categorie: "competences_digitales", description: null, niveau: null, est_validee: false, ordre: 3, est_publie: true, created_at: "", updated_at: "" },
-  // Compétences professionnelles
-  { id: "9", nom: "Gestion de projets", categorie: "competences_professionnelles", description: null, niveau: null, est_validee: false, ordre: 0, est_publie: true, created_at: "", updated_at: "" },
-  { id: "10", nom: "Accompagnement des utilisateurs", categorie: "competences_professionnelles", description: null, niveau: null, est_validee: false, ordre: 1, est_publie: true, created_at: "", updated_at: "" },
-  { id: "11", nom: "Organisation", categorie: "competences_professionnelles", description: null, niveau: null, est_validee: false, ordre: 2, est_publie: true, created_at: "", updated_at: "" },
-  { id: "12", nom: "Communication", categorie: "competences_professionnelles", description: null, niveau: null, est_validee: false, ordre: 3, est_publie: true, created_at: "", updated_at: "" },
-  { id: "13", nom: "Travail en équipe", categorie: "competences_professionnelles", description: null, niveau: null, est_validee: false, ordre: 4, est_publie: true, created_at: "", updated_at: "" },
-  // Compétences techniques
-  { id: "14", nom: "Création de sites web", categorie: "competences_techniques", description: null, niveau: null, est_validee: false, ordre: 0, est_publie: true, created_at: "", updated_at: "" },
-  { id: "15", nom: "Outils numériques avancés", categorie: "competences_techniques", description: null, niveau: null, est_validee: false, ordre: 1, est_publie: true, created_at: "", updated_at: "" },
-  { id: "16", nom: "Gestion de plateformes digitales", categorie: "competences_techniques", description: null, niveau: null, est_validee: false, ordre: 2, est_publie: true, created_at: "", updated_at: "" },
+const DEFAULT_REFERENT_DIGITAL_COMPETENCES: Competence[] = [
+  // 01 — Outils numériques
+  {
+    id: "ref-1",
+    nom: "Bureautique & Cloud",
+    categorie: "outils_numeriques",
+    description: "Google Workspace, Microsoft 365 et partage documentaire.",
+    niveau: null,
+    est_validee: true,
+    ordre: 0,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-2",
+    nom: "Outils collaboratifs",
+    categorie: "outils_numeriques",
+    description: "Notion, Trello, Slack, Teams et espaces de travail partagés.",
+    niveau: null,
+    est_validee: true,
+    ordre: 1,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-3",
+    nom: "Intelligence artificielle",
+    categorie: "outils_numeriques",
+    description: "Usages IA générative, rédaction assistée et gain de productivité.",
+    niveau: null,
+    est_validee: true,
+    ordre: 2,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-4",
+    nom: "Gestion des contenus numériques",
+    categorie: "outils_numeriques",
+    description: "Structuration, mise à jour et diffusion sur CMS et portails.",
+    niveau: null,
+    est_validee: true,
+    ordre: 3,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  // 02 — Compétences digitales
+  {
+    id: "ref-5",
+    nom: "Communication digitale",
+    categorie: "competences_digitales",
+    description: "Stratégie de visibilité, réseaux sociaux et ligne éditoriale.",
+    niveau: null,
+    est_validee: true,
+    ordre: 0,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-6",
+    nom: "Création de contenus",
+    categorie: "competences_digitales",
+    description: "Rédaction web, supports pédagogiques et formats multimédias.",
+    niveau: null,
+    est_validee: true,
+    ordre: 1,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-7",
+    nom: "Outils de création graphique",
+    categorie: "competences_digitales",
+    description: "Conception de visuels et présentations avec Canva et Figma.",
+    niveau: null,
+    est_validee: true,
+    ordre: 2,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-8",
+    nom: "Culture numérique",
+    categorie: "competences_digitales",
+    description: "Veille technologique, sensibilisation et bonnes pratiques.",
+    niveau: null,
+    est_validee: true,
+    ordre: 3,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  // 03 — Compétences professionnelles
+  {
+    id: "ref-9",
+    nom: "Accompagnement des utilisateurs",
+    categorie: "competences_professionnelles",
+    description: "Prise en main d'outils, ateliers pratiques et support.",
+    niveau: null,
+    est_validee: true,
+    ordre: 0,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-10",
+    nom: "Gestion de projets digitaux",
+    categorie: "competences_professionnelles",
+    description: "Cadrage des besoins, planification et suivi des livrables.",
+    niveau: null,
+    est_validee: true,
+    ordre: 1,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-11",
+    nom: "Organisation & Coordination",
+    categorie: "competences_professionnelles",
+    description: "Structuration des workflows et animation du travail en équipe.",
+    niveau: null,
+    est_validee: true,
+    ordre: 2,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-12",
+    nom: "Communication & Pédagogie",
+    categorie: "competences_professionnelles",
+    description: "Vulgarisation des usages numériques auprès de tout public.",
+    niveau: null,
+    est_validee: true,
+    ordre: 3,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  // 04 — Compétences techniques
+  {
+    id: "ref-13",
+    nom: "Création de sites web",
+    categorie: "competences_techniques",
+    description: "Sites vitrines modernes, WordPress, No-Code et bases HTML/CSS.",
+    niveau: null,
+    est_validee: true,
+    ordre: 0,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-14",
+    nom: "Gestion de plateformes digitales",
+    categorie: "competences_techniques",
+    description: "Administration, paramétrage et suivi de portails numériques.",
+    niveau: null,
+    est_validee: true,
+    ordre: 1,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-15",
+    nom: "Automatisation & Formulaires",
+    categorie: "competences_techniques",
+    description: "Digitalisation de processus, formulaires et tableaux de suivi.",
+    niveau: null,
+    est_validee: true,
+    ordre: 2,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
+  {
+    id: "ref-16",
+    nom: "Référencement & Analytics",
+    categorie: "competences_techniques",
+    description: "Bonnes pratiques SEO, accessibilité et suivi d'audience.",
+    niveau: null,
+    est_validee: true,
+    ordre: 3,
+    est_publie: true,
+    created_at: "",
+    updated_at: "",
+  },
 ];
 
 function SkillCard({ competence }: { competence: Competence }) {
@@ -83,15 +259,19 @@ function SkillCard({ competence }: { competence: Competence }) {
 }
 
 export function SkillsSection({ competences }: SkillsSectionProps) {
-  const data = competences ?? PLACEHOLDER_COMPETENCES;
-  const isPlaceholder = !competences;
+  const data =
+    competences && competences.length > 0
+      ? competences
+      : DEFAULT_REFERENT_DIGITAL_COMPETENCES;
 
   const grouped = (
     Object.keys(CATEGORIES_CONFIG) as CategorieCompetence[]
   ).map((cat) => ({
     ...CATEGORIES_CONFIG[cat],
     key: cat,
-    items: data.filter((c) => c.categorie === cat).sort((a, b) => a.ordre - b.ordre),
+    items: data
+      .filter((c) => c.categorie === cat)
+      .sort((a, b) => a.ordre - b.ordre),
   }));
 
   return (
@@ -101,7 +281,6 @@ export function SkillsSection({ competences }: SkillsSectionProps) {
       aria-labelledby="competences-titre"
     >
       <div className="mx-auto max-w-6xl">
-
         {/* En-tête de section : style split inspiré worksruthi */}
         <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -122,21 +301,6 @@ export function SkillsSection({ competences }: SkillsSectionProps) {
             dans la transformation numérique et l&apos;accompagnement digital.
           </p>
         </div>
-
-        {/* Bannière placeholder si données non encore validées */}
-        {isPlaceholder && (
-          <div className="mb-10 flex items-start gap-3 rounded-2xl border border-[#F2D9E4] bg-[#FDF2F6] p-5">
-            <Layers className="mt-0.5 size-5 shrink-0 text-[#D96C9D]" strokeWidth={1.5} />
-            <div>
-              <p className="text-sm font-semibold text-foreground">
-                Compétences à confirmer
-              </p>
-              <p className="mt-0.5 text-sm text-muted-foreground">
-                Ces compétences sont des propositions initiales. Connectez Supabase et validez chacune depuis l&apos;espace Admin pour qu&apos;elles s&apos;affichent publiquement.
-              </p>
-            </div>
-          </div>
-        )}
 
         {/* Grille des 4 catégories */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
