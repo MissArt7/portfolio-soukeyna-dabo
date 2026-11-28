@@ -15,7 +15,7 @@ export function HeroSection({
   titre = "Référente Digitale",
   phraseAccroche = "Votre guide vers le numérique",
   presentationCourte = "Spécialisée dans l'accompagnement aux outils numériques et la transformation digitale. Je vous aide à comprendre, adopter et maîtriser les technologies qui font avancer votre organisation.",
-  photoUrl = null,
+  photoUrl = "/images/soukeyna-hero.jpg",
 }: HeroSectionProps) {
   return (
     <section
@@ -131,7 +131,7 @@ export function HeroSection({
                     alt={`Photo professionnelle de ${nom}`}
                     width={480}
                     height={560}
-                    className="h-auto w-full object-cover"
+                    className="aspect-[4/5] w-full object-cover object-top"
                     priority
                     sizes="(max-width: 768px) 90vw, (max-width: 1024px) 40vw, 440px"
                   />
